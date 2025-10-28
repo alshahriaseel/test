@@ -1,0 +1,25 @@
+{% extends "lab6/layout.html" %}
+
+
+{% block content %}
+    <h1>Student Details: {{ student.fname }} {{ student.lname }}</h1>
+    
+    <h2>Enrolled Courses</h2>
+    <ul>
+    {% for course in student.courses.all %}
+        <li>{{ course.code}}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>Add Course to Student</h2>
+    <form method="post" action="{% url 'lab6:details' pk=student.pk %}">
+        {% csrf_token %}
+        {{ form.course }} 
+        <button type="submit">Add Course</button>
+    </form>
+
+    <p>
+        <a href="{% url 'lab6:students' %}">Go to Student List</a>
+    </p>
+
+{% endblock content %}

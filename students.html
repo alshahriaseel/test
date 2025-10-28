@@ -1,0 +1,30 @@
+{% extends "lab6/layout.html" %}
+
+
+
+{% block content %}
+    <h1>List of Students</h1>
+
+    <ul>
+    {% for student in students %}
+        <li>
+            {# Link uses pk now, and shows First Name and Last Name Initial #}
+            <a href="{% url 'lab6:details' pk=student.pk %}">
+                {{ student.fname }} {{ student.lname.0 }} 
+                {% if student.lname|length > 0 %}{% endif %}
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h2>Add New Student</h2>
+    <form method="post" action="{% url 'lab6:students' %}">
+        {% csrf_token %}
+        {{ form.as_p}}
+        <button type="submit">Add Student</button>
+    </form>
+    
+    <p>
+        <a href="{% url 'lab6:courses' %}">Add Course</a>
+    </p>
+{% endblock content %}
